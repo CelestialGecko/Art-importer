@@ -15,7 +15,8 @@
 		"alphalaneous.editortab_api": {
 			"version": "v3.0.0-beta.5",
 			"required": false
-		}
+		},
+		"geode.node-ids": ">=1.20.0"
 	},
 	"links": {
 		"community": "https://celestialgecko.github.io/discord/",
