@@ -6,7 +6,7 @@
 		"android": "*",
 		"ios": "*"
 	},
-	"version": "v2.2.0",
+	"version": "v2.2.1",
 	"id": "grian.art_importer",
 	"name": "Art importer",
 	"developer": "Grian",
