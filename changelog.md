@@ -1,3 +1,7 @@
+## v2.2.1
+
+* Fixed crash relating to Node
+
 ## v2.2.0
 
 * Button placement is cleaner
