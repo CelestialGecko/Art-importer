@@ -1,3 +1,10 @@
+
+## v2.2.2
+
+* Supports .gif, .psd, .hdr and .bmp files
+* More useful error messages displayed when importing art
+* Now uses the newest version of the stb_image library
+
 ## v2.2.1
 
 * Fixed crash relating to Node

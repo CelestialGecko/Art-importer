@@ -13,7 +13,7 @@ static auto ALLOWED_TYPES2 = file::FilePickOptions{
     {
         {
             "Image Files",
-            { "*.png", "*.jpg" }
+            { "*.png", "*.jpg", "*.jpeg", "*.bmp", "*.gif", "*.psd", "*.hdr"}
         }
     }
 };
@@ -101,7 +101,7 @@ private:
 	void basicOptimiseImport(const std::string& p);
 	void scaleOptimiseImport(const std::string& p);
     void optimiseJPG();
-    void placeTextObj(const std::string& p);
+    //void placeTextObj(const std::string& p);
 
     // other helpers
     void formatHSV(float red, float green, float blue, std::string& objColour) const;
@@ -112,12 +112,12 @@ private:
     int scalePixX(std::vector<std::vector<bool>>& p, unsigned char const* data, int x, int y, int ch, int wid, int hi);
 	int scalePixY(std::vector<std::vector<bool>>& p, unsigned char const* data, int x, int y, int ch, int wid, int hi, int xScale);
     // GD text helpers
-	std::string base64Encode(const std::string& in) const;
+	//std::string base64Encode(const std::string& in) const;
     std::vector<Entry>::iterator findColour(uint8_t r, uint8_t g, uint8_t b);
     void newColour(uint8_t r, uint8_t g, uint8_t b, int x, int y);
 	void addToExistingColour(std::vector<Entry>::iterator it, int x, int y);
     std::string makeColourString(std::vector<Entry>::iterator it);
-	void makeTextString();
+	//void makeTextString();
     bool isColourPresent(std::vector<Entry>::iterator it, int x, int y);
 public:
     CreateArt() {}

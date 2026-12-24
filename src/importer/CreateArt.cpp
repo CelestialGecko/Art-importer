@@ -1,6 +1,7 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "CreateArt.h"
 
+
 void CreateArt::importArt() {
     
 
@@ -64,113 +65,37 @@ std::string CreateArt::makeColourString(std::vector<Entry>::iterator it) {
 	return out;
 }
 
-// places each object, 1 object per colour.
-void CreateArt::makeTextString() {
-    for(auto it = ImageColours.begin(); it != ImageColours.end(); ++it) {
-        std::string objColour;
-        formatHSV(it->r, it->g, it->b, objColour);
-        std::string text = makeColourString(it);
-        objInLevel << "1,914,2," << obj->getPositionX() << ",3," <<
-            obj->getPositionY() << ",31,"<< base64Encode(text) << ",488,-28," <<
-            "41,1,43," << objColour << ",25," << zOrder - 1 << ";";
-	}
-}
+// places the art, will choose a specific method base on settings
+void CreateArt::placeArt(std::string const& p) {
 
-void CreateArt::placeTextObj(const std::string& p) {
-	std::string objString;
-    std::string Text = "";
-    std::vector<Entry>::iterator currentCol;
-
-    data = stbi_load(p.c_str(), &width, &height, &channels, 0);
-    // if data doesnt exist or doesnt work
-    if (!data) {
+    std::string jsonCheck = p.size() >= 5 ? p.substr(p.size() - 5) : p;
+    if (jsonCheck == ".json") {
         geode::createQuickPopup(
             "Error",
-            "Failed to load image!\nIf your art refuses to import then join my discord to get help and make sure to send this error message.\nFile path: " + p,
-            "OK", "Get help",
+            "You cannot use a Geometrize file with this mod.",
+            "OK", "Get info",
             [](auto, bool btn2) {
                 if (btn2) {
                     web::openLinkInBrowser("https://celestialgecko.github.io/discord/");
                 }
             }
         );
-        stbi_image_free(data);
-        data = nullptr;
-        return;
+		return;
     }
 
-    for (int y = height - 1; y >= 0; --y) {
-        for (int x = 0; x < width; ++x) {
-
-			uint8_t tR = data[(y * width + x) * channels];
-			uint8_t tG = data[(y * width + x) * channels + 1];
-			uint8_t tB = data[(y * width + x) * channels + 2];
-
-			currentCol = findColour(tR, tG, tB);
-            if(currentCol == ImageColours.end()) {
-                newColour(tR, tG, tB, x, y);
-            }
-            else {
-                addToExistingColour(currentCol, x, y);
-			}
-        }
-    }
-
-	makeTextString();
-
-    objString = objInLevel.str();
-    objString.pop_back();
-
-    //// adds the new objects to the level and then prompts the user
-    LevelEditorLayer* editorLayer = LevelEditorLayer::get();
-    editorLayer->createObjectsFromString(objString.c_str(), true, true);
-    FLAlertLayer::create("Success!", "Art was imported", "OK")->show();
-
-    stbi_image_free(data);
-    data = nullptr;
-	ImageColours.clear();
-    // this is too scary for me not to check
-    closeMenu();
-
-}
-
-
-
-
-
-// encodes a string to base 64, used for GD text objects
-std::string CreateArt::base64Encode(const std::string& in) const {
-    std::string out;
-    int val = 0, valb = -6;
-    for (unsigned char c : in) {
-        val = (val << 8) + c;
-        valb += 8;
-        while (valb >= 0) {
-            out.push_back(base64Char[(val >> valb) & 0x3F]);
-            valb -= 6;
-        }
-    }
-    if (valb > -6) out.push_back(base64Char[((val << 8) >> (valb + 8)) & 0x3F]);
-    while (out.size() % 4) out.push_back('=');
-    return out;
-}
-
-// places the art, will choose a specific method base on settings
-void CreateArt::placeArt(std::string const& p) {
-
-	objInLevel.str("");
+    
+    objInLevel.str("");
 	objInLevel.clear();
 
     // gets image data
     data = stbi_load(p.c_str(), &width, &height, &channels, 0);
 
-	stbi_failure_reason();
-
     // if data doesnt exist or doesnt work
     if (!data) {
         geode::createQuickPopup(
             "Error",
-            "Failed to load image!\nIf your art refuses to import then join my discord to get help and make sure to send this error message.\nFile path: " + p,
+            "Failed to load image! \nError: " + (std::string)stbi_failure_reason()
+            +"\nIf your art refuses to import then join my discord to get help and make sure to send this error message.\nFile path: " + p,
             "OK", "Get help",
             [](auto, bool btn2) {
                 if (btn2) {
@@ -609,3 +534,91 @@ void CreateArt::updateSettings() {
 	tolerance = Mod::get()->getSettingValue<int>("Tolerance");
     basic = Mod::get()->getSettingValue<std::string>("Optimise-Type");
 }
+
+// places each object, 1 object per colour.
+//void CreateArt::makeTextString() {
+//    for(auto it = ImageColours.begin(); it != ImageColours.end(); ++it) {
+//        std::string objColour;
+//        formatHSV(it->r, it->g, it->b, objColour);
+//        std::string text = makeColourString(it);
+//        objInLevel << "1,914,2," << obj->getPositionX() << ",3," <<
+//            obj->getPositionY() << ",31,"<< base64Encode(text) << ",488,-28," <<
+//            "41,1,43," << objColour << ",25," << zOrder - 1 << ";";
+//	}
+//}
+
+//void CreateArt::placeTextObj(const std::string& p) {
+//	std::string objString;
+//    std::string Text = "";
+//    std::vector<Entry>::iterator currentCol;
+//
+//    //data = stbi_load(p.c_str(), &width, &height, &channels, 0);
+//    // if data doesnt exist or doesnt work
+//    if (!data) {
+//        geode::createQuickPopup(
+//            "Error",
+//            "Failed to load image!\nIf your art refuses to import then join my discord to get help and make sure to send this error message.\nFile path: " + p,
+//            "OK", "Get help",
+//            [](auto, bool btn2) {
+//                if (btn2) {
+//                    web::openLinkInBrowser("https://celestialgecko.github.io/discord/");
+//                }
+//            }
+//        );
+//        stbi_image_free(data);
+//        data = nullptr;
+//        return;
+//    }
+//
+//    for (int y = height - 1; y >= 0; --y) {
+//        for (int x = 0; x < width; ++x) {
+//
+//			uint8_t tR = data[(y * width + x) * channels];
+//			uint8_t tG = data[(y * width + x) * channels + 1];
+//			uint8_t tB = data[(y * width + x) * channels + 2];
+//
+//			currentCol = findColour(tR, tG, tB);
+//            if(currentCol == ImageColours.end()) {
+//                newColour(tR, tG, tB, x, y);
+//            }
+//            else {
+//                addToExistingColour(currentCol, x, y);
+//			}
+//        }
+//    }
+//
+//	makeTextString();
+//
+//    objString = objInLevel.str();
+//    objString.pop_back();
+//
+//    //// adds the new objects to the level and then prompts the user
+//    LevelEditorLayer* editorLayer = LevelEditorLayer::get();
+//    editorLayer->createObjectsFromString(objString.c_str(), true, true);
+//    FLAlertLayer::create("Success!", "Art was imported", "OK")->show();
+//
+//    stbi_image_free(data);
+//    data = nullptr;
+//	ImageColours.clear();
+//    // this is too scary for me not to check
+//    closeMenu();
+//
+//}
+
+
+// encodes a string to base 64, used for GD text objects
+//std::string CreateArt::base64Encode(const std::string& in) const {
+//    std::string out;
+//    int val = 0, valb = -6;
+//    for (unsigned char c : in) {
+//        val = (val << 8) + c;
+//        valb += 8;
+//        while (valb >= 0) {
+//            out.push_back(base64Char[(val >> valb) & 0x3F]);
+//            valb -= 6;
+//        }
+//    }
+//    if (valb > -6) out.push_back(base64Char[((val << 8) >> (valb + 8)) & 0x3F]);
+//    while (out.size() % 4) out.push_back('=');
+//    return out;
+//}
