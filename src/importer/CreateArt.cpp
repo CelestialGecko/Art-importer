@@ -164,6 +164,8 @@ void CreateArt::placeArt(std::string const& p) {
     // gets image data
     data = stbi_load(p.c_str(), &width, &height, &channels, 0);
 
+	stbi_failure_reason();
+
     // if data doesnt exist or doesnt work
     if (!data) {
         geode::createQuickPopup(
