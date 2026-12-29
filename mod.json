@@ -1,12 +1,12 @@
 {
-	"geode": "6.0.0",
+	"geode": "6.1.0",
 	"gd": {
-		"win": "*",
-		"mac": "*",
-		"android": "*",
-		"ios": "*"
+		"win": "2.2091",
+		"mac": "2.2091",
+		"android": "2.2091",
+		"ios": "2.2091"
 	},
-	"version": "v2.2.2",
+	"version": "v2.2.3",
 	"id": "grian.art_importer",
 	"name": "Art importer",
 	"developer": "Grian",

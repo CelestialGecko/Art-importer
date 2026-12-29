@@ -11,7 +11,8 @@ Finally, there are also other various options that you can change as well, to yo
 # Find any bugs:
 
 Report bugs to me on my [Discord server](https://discord.gg/nS5HFrbJ6y) or message Geck_ directly.
-You can also message me on GD too, however it might not be as convenient. My IGN is Grian.
+You can also message me on GD too, however it might not be as convenient. My IGN is Grian however big brain Robert removed dms so 
+discord is the only option :cry:
 
 # Credits:
 

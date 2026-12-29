@@ -5,7 +5,7 @@
 void CreateArt::importArt() {
     
 
-    async::spawn(file::pick(file::PickMode::OpenFile, ALLOWED_TYPES2),
+    async::spawn(file::pick(file::PickMode::OpenFile, ALLOWED_TYPES_ARTIMPORTER),
         [this](Result<std::optional<asp::fs::Path>> res) {
             if (!res.isErr()) {
                 auto opt = res.unwrap();
@@ -72,11 +72,11 @@ void CreateArt::placeArt(std::string const& p) {
     if (jsonCheck == ".json") {
         geode::createQuickPopup(
             "Error",
-            "You cannot use a Geometrize file with this mod.",
-            "OK", "Get info",
+            "You cannot use a JSON file with this mod. Would you like to use Geometrize2GD which does allow for JSON files?",
+            "No", "Yes",
             [](auto, bool btn2) {
                 if (btn2) {
-                    web::openLinkInBrowser("https://celestialgecko.github.io/discord/");
+					openInfoPopup("grian.geometrize2gd");
                 }
             }
         );
