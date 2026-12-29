@@ -8,7 +8,7 @@
 
 using namespace geode::prelude;
 
-static auto ALLOWED_TYPES2 = file::FilePickOptions{
+static auto ALLOWED_TYPES_ARTIMPORTER = file::FilePickOptions{
     std::nullopt,
     {
         {

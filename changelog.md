@@ -1,4 +1,8 @@
 
+## v2.2.3
+
+* Now links to Geometrize2gd when trying to import a JSON (people actually try this even though there is a filter :skull:)
+
 ## v2.2.2
 
 * Supports .gif, .psd, .hdr and .bmp files
